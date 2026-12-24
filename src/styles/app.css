@@ -1,0 +1,13 @@
+/* React mount helpers — everything else lives in the reference stylesheets. */
+
+/* The mount node must not create a box: .site-wrapper has to behave as if it
+   were a direct child of <body>, exactly like on the reference page. */
+#root {
+  display: contents;
+}
+
+/* Holder for the inline SVG symbol sprite (arrow / LinkedIn / GitHub / E-mail).
+   The symbols are only referenced through <use>, so the sprite never paints. */
+.svg-sprite {
+  display: none;
+}

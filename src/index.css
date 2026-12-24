@@ -1,0 +1,24 @@
+/*
+ * Xerox UAV — stylesheet entry point.
+ *
+ * The files below are the reference page's own stylesheet, split in the order
+ * it is served on https://xerox.carrd.co/ so the cascade (and therefore every
+ * measured size, gap, colour and breakpoint) stays identical.
+ *
+ *   inter.css      – Inter 400/500 + italics (same files Google Fonts serves)
+ *   reset.css      – normalize reset, box-sizing, loading-spinner keyframes
+ *   base.css       – <body> gradient/star field, :root variables, base elements
+ *   layout.css     – .site-wrapper / .site-main shell, spacing variables
+ *   components.css – image / text / buttons / container / icons / credits
+ *   responsive.css – 1920 / 1680 / 1280 / 1024 / 980 / 736 / 480 / 360 breakpoints
+ *   overrides.css  – the page's second <style> block (loading overlay disabled)
+ *   app.css        – React mount helpers
+ */
+@import "./styles/inter.css";
+@import "./styles/reset.css";
+@import "./styles/base.css";
+@import "./styles/layout.css";
+@import "./styles/components.css";
+@import "./styles/responsive.css";
+@import "./styles/overrides.css";
+@import "./styles/app.css";
