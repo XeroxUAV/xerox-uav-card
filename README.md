@@ -9,33 +9,27 @@
 
 ```text
 xerox-uav-card/
-├── index.html                  # HTML entry, SEO/OG metadata, JSON-LD & preloads
-├── public/
-│   ├── .nojekyll
-│   ├── assets/                 # Responsive WebP photos, logos, favicon & OG image
-│   └── fonts/                  # Self-hosted Vazirmatn, Montserrat & Space Mono WOFF2
-├── licenses/                   # Font OFL licenses
-├── src/
+├── src/                        # Editable React + TypeScript source (Vite root)
+│   ├── index.html
 │   ├── main.tsx
 │   ├── App.tsx
-│   ├── data/content.ts         # Structured site copy, links, capabilities & gallery data
-│   ├── components/             # Header, Footer, ResponsiveImage, Lightbox, TechnicalGraphics
-│   ├── sections/               # Hero, About, Capabilities, Applications, Showcase, Achievements, Team, Collaboration
-│   └── styles/main.css         # Complete RTL-first responsive design system
+│   ├── data/content.ts
+│   ├── components/
+│   ├── sections/
+│   └── styles/main.css
+├── public/                     # Source static WebP images & WOFF2 fonts
+├── scripts/sync-pages.mjs      # Syncs built dist/ to root for branch-based GitHub Pages
+├── index.html, assets/, fonts/ # Published static bundle (kept in sync via `npm run build:pages`)
 └── .github/workflows/deploy.yml
 ```
 
-## Development
+## Development & Publishing
 
 ```bash
 npm install
-npm run dev       # Start local dev server
-npm run typecheck # Run TypeScript check
-npm run build     # Typecheck + production build into dist/
-npm run preview   # Preview built dist/ locally
+npm run dev          # Local dev server (serves src/)
+npm run typecheck    # TypeScript check
+npm run build        # Build dist/ (used by GitHub Actions)
+npm run build:pages  # Build dist/ AND sync root static output for GitHub Pages
+npm run preview      # Preview built dist/ locally
 ```
-
-## GitHub Pages Deployment
-
-این مخزن از طریق GitHub Actions (`.github/workflows/deploy.yml`) به‌صورت خودکار پس از هر پوش روی `master` بیلد و روی GitHub Pages منتشر می‌شود.
-برای جلوگیری از تداخل دیپلوی برنچ و Actions، در مسیر **Settings → Pages → Build and deployment → Source** گزینه **GitHub Actions** را فعال کنید.

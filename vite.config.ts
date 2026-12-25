@@ -7,6 +7,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default defineConfig({
+  root: path.resolve(__dirname, "src"),
+  publicDir: path.resolve(__dirname, "public"),
   base: "./",
   plugins: [react()],
   resolve: {
@@ -15,7 +17,8 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: "dist",
+    outDir: path.resolve(__dirname, "dist"),
+    emptyOutDir: true,
     sourcemap: false,
   },
 });
