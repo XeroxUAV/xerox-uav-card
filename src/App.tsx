@@ -1,43 +1,94 @@
-import { SvgSprite } from "./components/SvgSprite";
-import { useMobileViewport } from "./hooks/useMobileViewport";
-import { useScrollPoints } from "./hooks/useScrollPoints";
-import { Footer } from "./sections/Footer";
+import { useCallback, useEffect, useState } from "react";
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
+import { Lightbox, type LightboxSlide } from "./components/Lightbox";
+import { About } from "./sections/About";
+import { Achievements } from "./sections/Achievements";
+import { Applications } from "./sections/Applications";
+import { Capabilities } from "./sections/Capabilities";
+import { Collaboration } from "./sections/Collaboration";
 import { Hero } from "./sections/Hero";
-import { History } from "./sections/History";
-import { Honors } from "./sections/Honors";
-import { Support } from "./sections/Support";
-import { TeamOverview } from "./sections/TeamOverview";
-import { TechPillars } from "./sections/TechPillars";
-import { VoltEdge } from "./sections/VoltEdge";
+import { Showcase } from "./sections/Showcase";
+import { Team } from "./sections/Team";
 
-/**
- * Xerox UAV landing page — a pixel-faithful rebuild of https://xerox.carrd.co/.
- *
- * The DOM tree, class names, ids and data-attributes below mirror the reference
- * page one-to-one, so the original stylesheet (src/styles/*) can be reused
- * unchanged and every breakpoint behaves exactly like the live site.
- */
 export default function App() {
-  useScrollPoints();
-  useMobileViewport();
+  const [lightboxSlides, setLightboxSlides] = useState<LightboxSlide[]>([]);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const openLightbox = useCallback((slides: LightboxSlide[], startIndex = 0) => {
+    setLightboxSlides(slides);
+    setLightboxIndex(startIndex);
+  }, []);
+
+  const closeLightbox = useCallback(() => {
+    setLightboxIndex(null);
+  }, []);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    if (prefersReduced || !targets.length) return;
+
+    // Immediately mark elements already visible in viewport before hiding below-fold ones
+    const viewportHeight = window.innerHeight || 900;
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < viewportHeight * 0.96) {
+        el.classList.add("is-visible");
+      }
+    });
+
+    document.documentElement.classList.add("motion-ready");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
+    );
+
+    targets.forEach((el) => {
+      if (!el.classList.contains("is-visible")) {
+        observer.observe(el);
+      }
+    });
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("motion-ready");
+    };
+  }, []);
 
   return (
     <>
-      <SvgSprite />
-      <div className="site-wrapper">
-        <div className="site-main" role="main">
-          <div className="inner">
-            <Hero />
-            <History />
-            <VoltEdge />
-            <TeamOverview />
-            <TechPillars />
-            <Honors />
-            <Support />
-            <Footer />
-          </div>
-        </div>
-      </div>
+      <a className="skip-link" href="#main-content">
+        پرش به محتوای اصلی
+      </a>
+      <Header />
+      <main id="main-content">
+        <Hero />
+        <About />
+        <Capabilities onOpenLightbox={openLightbox} />
+        <Applications onOpenLightbox={openLightbox} />
+        <Showcase onOpenLightbox={openLightbox} />
+        <Achievements onOpenLightbox={openLightbox} />
+        <Team />
+        <Collaboration />
+      </main>
+      <Footer />
+      {lightboxIndex !== null && lightboxSlides.length > 0 && (
+        <Lightbox
+          slides={lightboxSlides}
+          activeIndex={lightboxIndex}
+          onChangeIndex={setLightboxIndex}
+          onClose={closeLightbox}
+        />
+      )}
     </>
   );
 }

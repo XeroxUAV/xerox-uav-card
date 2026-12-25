@@ -4,18 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Xerox UAV | Autonomous Aerial Robotics &amp; Engineering</title>
-    <meta name="description" content="Xerox UAV؛ تیم تحقیق و توسعه ربات‌های پرنده خودران دانشگاه شهید بهشتی. مهندسی پروازهای هوشمند از طراحی تا مأموریت." />
+    <meta
+      name="description"
+      content="Xerox UAV؛ تیم تحقیق و توسعه ربات‌های پرنده خودران دانشکده مهندسی برق دانشگاه شهید بهشتی. مهندسی پروازهای هوشمند از طراحی تا مأموریت."
+    />
     <meta name="theme-color" content="#08090B" />
     <meta name="color-scheme" content="dark" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://xeroxuav.github.io/xerox-uav-card/" />
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
 
+    <link
+      rel="preload"
+      href="./fonts/vazirmatn-arabic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="./assets/hero-drone.webp" as="image" type="image/webp" />
+
     <meta property="og:site_name" content="Xerox UAV" />
-    <meta property="og:title" content="Xerox UAV | Autonomous Aerial Robotics & Engineering" />
+    <meta property="og:title" content="Xerox UAV | Autonomous Aerial Robotics &amp; Engineering" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fa_IR" />
-    <meta property="og:description" content="مهندسی پروازهای هوشمند؛ از طراحی تا مأموریت. رباتیک، الکترونیک، سیستم‌های نهفته و کنترل." />
+    <meta
+      property="og:description"
+      content="مهندسی پروازهای هوشمند؛ از طراحی تا مأموریت. رباتیک، الکترونیک، سیستم‌های نهفته و کنترل."
+    />
     <meta property="og:url" content="https://xeroxuav.github.io/xerox-uav-card/" />
     <meta property="og:image" content="https://xeroxuav.github.io/xerox-uav-card/assets/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -23,26 +38,114 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Xerox UAV — Autonomous Aerial Robotics" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Xerox UAV | Autonomous Aerial Robotics & Engineering" />
+    <meta name="twitter:title" content="Xerox UAV | Autonomous Aerial Robotics &amp; Engineering" />
     <meta name="twitter:description" content="مهندسی پروازهای هوشمند؛ از طراحی تا مأموریت." />
     <meta name="twitter:image" content="https://xeroxuav.github.io/xerox-uav-card/assets/og-image.jpg" />
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ResearchOrganization",
+        "name": "Xerox UAV",
+        "url": "https://xeroxuav.github.io/xerox-uav-card/",
+        "logo": "https://xeroxuav.github.io/xerox-uav-card/assets/xerox-logo.webp",
+        "description": "Autonomous Aerial Robotics & Engineering R&D team at the Faculty of Electrical Engineering, Shahid Beheshti University (SBU), Tehran.",
+        "email": "mailto:xeroxuav@gmail.com",
+        "telephone": "+989140403225",
+        "parentOrganization": {
+          "@type": "CollegeOrUniversity",
+          "name": "Shahid Beheshti University — Faculty of Electrical Engineering"
+        },
+        "sameAs": [
+          "https://github.com/XeroxUAV",
+          "https://www.linkedin.com/company/xeroxuav/"
+        ]
+      }
+    </script>
+
     <style>
-      html, body { margin: 0; min-height: 100%; background: #08090B; color: #F4F4F4; }
-      body { font-family: Vazirmatn, sans-serif; }
-      #root { display: block; }
-      .static-fallback { max-width: 1100px; margin: 0 auto; padding: 70px 28px; direction: rtl; }
-      .static-fallback section { padding: 35px 0; border-bottom: 1px solid #273041; }
-      .static-fallback img { display: block; width: min(100%, 520px); height: auto; margin: 25px 0; }
-      .static-fallback h1 { max-width: 750px; margin: 15px 0; font-size: clamp(38px, 7vw, 72px); line-height: 1.3; }
-      .static-fallback h1 span, .static-fallback a { color: #D9ED00; }
-      .static-fallback p { max-width: 650px; color: #A2AAB7; font-size: 17px; line-height: 2; }
-      .static-fallback a { display: inline-block; margin: 8px 0; font-weight: 700; }
-      .static-fallback .en { direction: ltr; font-family: Montserrat, sans-serif; }
-      @media (max-width: 600px) { .static-fallback { padding: 35px 16px; } }
+      @font-face {
+        font-family: Vazirmatn;
+        src: url("./fonts/vazirmatn-arabic.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Montserrat;
+        src: url("./fonts/montserrat-latin.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Space Mono";
+        src: url("./fonts/space-mono-regular.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Space Mono";
+        src: url("./fonts/space-mono-bold.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #08090b;
+        color: #f4f4f4;
+      }
+      body {
+        font-family: Vazirmatn, sans-serif;
+      }
+      #root {
+        display: block;
+      }
+      .static-fallback {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 70px 28px;
+        direction: rtl;
+      }
+      .static-fallback section {
+        padding: 35px 0;
+        border-bottom: 1px solid #273041;
+      }
+      .static-fallback h1 {
+        max-width: 750px;
+        margin: 15px 0;
+        font-size: clamp(38px, 7vw, 72px);
+        line-height: 1.3;
+      }
+      .static-fallback h1 span,
+      .static-fallback a {
+        color: #d9ed00;
+      }
+      .static-fallback p {
+        max-width: 650px;
+        color: #a2aab7;
+        font-size: 17px;
+        line-height: 2;
+      }
+      .static-fallback a {
+        display: inline-block;
+        margin: 8px 0;
+        font-weight: 700;
+      }
+      .static-fallback .en {
+        direction: ltr;
+        font-family: Montserrat, sans-serif;
+      }
+      @media (max-width: 600px) {
+        .static-fallback {
+          padding: 35px 16px;
+        }
+      }
     </style>
-    <script type="module" crossorigin src="./assets/index-Bkk4bEnf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-QhhKAx4o.css">
   </head>
   <body>
     <div id="root">
@@ -50,17 +153,30 @@
         <section>
           <p class="en">AUTONOMOUS AERIAL ROBOTICS</p>
           <h1>مهندسی پروازهای هوشمند؛<br /><span>از طراحی تا مأموریت</span></h1>
-          <p>تیم تحقیق و توسعه ربات‌های پرنده خودران دانشگاه شهید بهشتی؛ رباتیک، الکترونیک، سیستم‌های نهفته و کنترل برای توسعه سامانه‌های هوایی کاربردی.</p>
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdyrCyHC1es5C9C0Uwdr7fPwC-E5YlD8StOBGEZhG6ERmMFMw/viewform?usp=publish-editor">شروع همکاری</a>
+          <p>
+            تیم تحقیق و توسعه ربات‌های پرنده خودران دانشگاه شهید بهشتی؛ رباتیک، الکترونیک،
+            سیستم‌های نهفته و کنترل برای توسعه سامانه‌های هوایی کاربردی.
+          </p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdyrCyHC1es5C9C0Uwdr7fPwC-E5YlD8StOBGEZhG6ERmMFMw/viewform?usp=publish-editor">
+            شروع همکاری
+          </a>
         </section>
         <section>
           <h2>ارتباط با Xerox UAV</h2>
-          <p><a href="mailto:xeroxuav@gmail.com">xeroxuav@gmail.com</a><br /><a href="tel:+989140403225">+98 914 040 32 25</a></p>
+          <p>
+            <a href="mailto:xeroxuav@gmail.com">xeroxuav@gmail.com</a><br />
+            <a href="tel:+989140403225">+98 914 040 32 25</a>
+          </p>
           <a href="https://www.linkedin.com/company/xeroxuav/">LinkedIn</a>
           <a href="https://github.com/XeroxUAV">GitHub</a>
         </section>
       </main>
     </div>
-    <noscript><p style="padding: 20px; text-align: center; background: #08090B; color: #F4F4F4;">برای تجربه‌ی کامل سایت، جاوااسکریپت را فعال کنید. اطلاعات تماس در همین صفحه در دسترس است.</p></noscript>
+    <noscript>
+      <p style="padding: 20px; text-align: center; background: #08090b; color: #f4f4f4">
+        برای تجربه‌ی کامل سایت، جاوااسکریپت را فعال کنید. اطلاعات تماس در همین صفحه در دسترس است.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
