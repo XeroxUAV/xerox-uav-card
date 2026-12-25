@@ -180,5 +180,3 @@ npm ci && npm run build
 - `rebuild-desktop-1440.png` / `rebuild-desktop-1366.png` / `rebuild-desktop-800.png`
 - `rebuild-mobile-390.png` / `rebuild-mobile-430.png`
 - متناظرهای مرجع: `reference-desktop-1440.png`, `reference-desktop-1366.png`, `reference-desktop-800.png`, `reference-mobile-390.png`, `reference-mobile-430.png`
-#   x e r o x - u a v - c a r d  
- 
