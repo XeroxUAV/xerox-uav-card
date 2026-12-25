@@ -45,12 +45,120 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
   background-image:
-    linear-gradient(rgba(36, 107, 238, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(36, 107, 238, 0.025) 1px, transparent 1px);
+    linear-gradient(rgba(36, 107, 238, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 107, 238, 0.028) 1px, transparent 1px);
   background-size: 80px 80px;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* Futuristic live flowing background */
+.live-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 22% 18%, #0d172a 0%, #08090b 52%, #050608 100%);
+}
+
+.live-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.live-bg-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  will-change: transform, opacity;
+  opacity: 0.45;
+}
+
+.live-bg-aurora-one {
+  width: min(72vw, 820px);
+  height: min(72vw, 820px);
+  top: -18%;
+  left: -12%;
+  background: radial-gradient(circle, rgba(36, 107, 238, 0.34), rgba(20, 62, 160, 0.08) 56%, transparent 74%);
+  animation: aurora-drift-one 19s ease-in-out infinite alternate;
+}
+
+.live-bg-aurora-two {
+  width: min(64vw, 720px);
+  height: min(64vw, 720px);
+  bottom: -22%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(36, 107, 238, 0.24), rgba(14, 42, 92, 0.09) 55%, transparent 74%);
+  animation: aurora-drift-two 24s ease-in-out infinite alternate;
+}
+
+.live-bg-aurora-three {
+  width: min(44vw, 520px);
+  height: min(44vw, 520px);
+  top: 34%;
+  right: 18%;
+  background: radial-gradient(circle, rgba(217, 237, 0, 0.1), rgba(36, 107, 238, 0.07) 52%, transparent 74%);
+  animation: aurora-drift-three 28s ease-in-out infinite alternate;
+}
+
+.live-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 86% 80% at 50% 45%,
+    transparent 35%,
+    rgba(5, 6, 8, 0.52) 100%
+  );
+}
+
+@keyframes aurora-drift-one {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.44;
+  }
+  50% {
+    transform: translate3d(8vw, 7vh, 0) scale(1.1);
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate3d(-4vw, 14vh, 0) scale(0.96);
+    opacity: 0.4;
+  }
+}
+
+@keyframes aurora-drift-two {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translate3d(-9vw, -8vh, 0) scale(1.12);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(5vw, -14vh, 0) scale(0.98);
+    opacity: 0.34;
+  }
+}
+
+@keyframes aurora-drift-three {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(-10vw, 6vh, 0) scale(1.15);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(6vw, -8vh, 0) scale(1);
+    opacity: 0.25;
+  }
 }
 
 ::selection {
@@ -485,6 +593,8 @@ section[id] {
 }
 
 main {
+  position: relative;
+  z-index: 1;
   padding-top: 80px;
 }
 
@@ -874,7 +984,7 @@ main {
 
 /* About */
 .about-section {
-  background: var(--bg-deep);
+  background: linear-gradient(180deg, rgba(5, 6, 8, 0.42) 0%, rgba(5, 6, 8, 0.58) 100%);
 }
 
 .about-layout {
@@ -977,7 +1087,7 @@ main {
 
 /* Capabilities */
 .capabilities-section {
-  background: var(--bg);
+  background: rgba(8, 9, 11, 0.42);
 }
 
 .capability-grid {
@@ -993,7 +1103,8 @@ main {
   min-width: 0;
   padding: 24px;
   border: 1px solid var(--line);
-  background: rgba(16, 19, 24, 0.62);
+  background: rgba(14, 18, 26, 0.68);
+  backdrop-filter: blur(10px);
   overflow: hidden;
   transition:
     transform 0.3s ease,
@@ -1122,13 +1233,14 @@ main {
 
 /* Applications */
 .applications-section {
-  background: var(--bg-deep);
+  background: rgba(5, 6, 8, 0.54);
 }
 
 .application-shell {
   padding: 22px;
   border: 1px solid var(--line);
-  background: #090d13;
+  background: rgba(9, 13, 19, 0.78);
+  backdrop-filter: blur(12px);
 }
 
 .terrain-wrap {
@@ -1337,7 +1449,7 @@ main {
 
 /* Showcase */
 .showcase-section {
-  background: var(--bg);
+  background: rgba(8, 9, 11, 0.42);
 }
 
 .gallery {
@@ -1351,7 +1463,8 @@ main {
   min-width: 0;
   margin: 0;
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: rgba(14, 18, 26, 0.72);
+  backdrop-filter: blur(10px);
   overflow: hidden;
   transition: border-color 0.25s ease;
 }
@@ -1428,7 +1541,7 @@ main {
 
 /* Achievements */
 .achievements-section {
-  background: var(--bg-deep);
+  background: rgba(5, 6, 8, 0.54);
 }
 
 .achievements-layout {
@@ -1444,7 +1557,8 @@ main {
   min-width: 0;
   padding: 30px;
   border: 1px solid var(--line);
-  background: rgba(16, 19, 24, 0.58);
+  background: rgba(14, 18, 26, 0.7);
+  backdrop-filter: blur(10px);
   overflow: hidden;
   transition: border-color 0.25s ease;
 }
@@ -1527,7 +1641,7 @@ main {
 
 /* Team */
 .team-section {
-  background: var(--bg);
+  background: rgba(8, 9, 11, 0.42);
 }
 
 .team-layout {
@@ -1620,14 +1734,15 @@ main {
 
 /* Collaboration */
 .collaboration-section {
-  background: var(--bg-deep);
+  background: rgba(5, 6, 8, 0.54);
 }
 
 .collaboration-panel {
   position: relative;
   padding: 60px;
   border: 1px solid rgba(217, 237, 0, 0.35);
-  background: rgba(12, 21, 36, 0.74);
+  background: rgba(12, 21, 36, 0.78);
+  backdrop-filter: blur(12px);
   overflow: hidden;
 }
 
@@ -1698,9 +1813,12 @@ main {
 
 /* Footer */
 .site-footer {
+  position: relative;
+  z-index: 1;
   padding: 65px 0 28px;
   border-top: 1px solid var(--line);
-  background: var(--bg);
+  background: rgba(8, 9, 11, 0.8);
+  backdrop-filter: blur(12px);
 }
 
 .footer-top {

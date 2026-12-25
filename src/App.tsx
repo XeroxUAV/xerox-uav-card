@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Lightbox, type LightboxSlide } from "./components/Lightbox";
+import { LiveBackground } from "./components/LiveBackground";
 import { About } from "./sections/About";
 import { Achievements } from "./sections/Achievements";
 import { Applications } from "./sections/Applications";
@@ -66,6 +67,7 @@ export default function App() {
 
   return (
     <>
+      <LiveBackground />
       <a className="skip-link" href="#main-content">
         پرش به محتوای اصلی
       </a>
